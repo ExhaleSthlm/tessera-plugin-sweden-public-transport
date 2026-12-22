@@ -1,6 +1,6 @@
 id: sweden_public_transport
-version: 0.2.2
-api: '0.12'
+version: 0.3.0
+api: '0.31'
 icon: bus
 maintainer: ExhaleSthlm
 license: MIT
@@ -10,7 +10,7 @@ topics:
 requires:
   esphome: 2026.6.2
 boards: any
-flash_kb: 16
+flash_kb: 24
 permissions:
   network:
   - realtime-api.trafiklab.se
@@ -31,7 +31,7 @@ tiles:
   sizes:
     min: 1x1
     max: 3x2
-  memory: 3200
+  memory: 3584
   data: departures
   example: tile_example
   preview:
@@ -52,6 +52,7 @@ tiles:
     options_from: lines
     multiple: 8
   - id: mode
+    group: advanced
     kind: choice
     label: mode
     default: ''
@@ -67,10 +68,12 @@ tiles:
     - value: BOAT
       label: ferry
   - id: direction
+    group: advanced
     kind: text
     label: direction
     hint: direction_hint
   - id: walk
+    group: advanced
     kind: number
     min: 0
     max: 30
@@ -80,6 +83,7 @@ tiles:
     label: walk
     hint: walk_hint
   - id: late
+    group: advanced
     kind: toggle
     default: true
     label: late

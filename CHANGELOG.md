@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- Tap a configured tile for departure times and countdowns. Tap the list to cycle through additional pages.
+- Long destinations scroll on the first two tile rows. Advanced settings now group mode, direction, walking time and delays.
+- Update Tessera to 0.4.113 or later (plugin API 0.31), then rebuild and install firmware. Existing 0.2.2 tile settings carry over.
+
 ## 0.2.2
 - Give the translated old-data warning the full footer width, keeping it right-aligned below the departures.
 - Rebuild and install screen firmware to apply the fix; existing tile settings are unchanged.

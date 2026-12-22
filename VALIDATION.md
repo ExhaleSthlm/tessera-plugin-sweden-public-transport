@@ -2,7 +2,27 @@
 
 Results are scoped to each version and the checks stated below. Historical notes are not the current repository or deployment status.
 
-## Current version: 0.2.2
+## Current version: 0.3.0
+
+Local checks on 2026-12-21 with ESPHome 2026.11.1 for simulator builds.
+
+- Tessera 0.4.113 and 0.4.124 passed manifest checks and 19 mapping tests each with Python 3.13.
+- Strict preview on 0.4.124 produced 219 images across CYD, Guition, Waveshare portrait and Guition 10.1-inch, with 22 informational findings and zero layout warnings.
+- Strict Guition preview on 0.4.113 including the 1×3 grid produced 96 images and zero layout warnings. Separate simulator ports isolated the two runs.
+- Checked the 12-departure example on Guition and both six-row pages on CYD. The Guition 1×3 tile still shows three departures above the stale warning.
+- Regenerated store.png. Flash and memory budgets are estimates. The simulator runs used fixtures and made no live Trafiklab calls.
+
+### Hardware test
+
+The maintainer installed 0.3.0 from a local Tessera test folder on a Guition 4-inch display and confirmed that the plugin worked.
+
+## Historical validation: 0.2.2
+
+Compatibility check on 2026-12-21 (local, Python 3.13 for the checks and tests):
+
+- Manifest validation and all 19 mapping tests passed on Tessera 0.4.89 (API 0.14) and 0.4.124 (API 0.32) using the matching tool revisions pinned in CI.
+- The strict Guition simulator run on 0.4.124 with ESPHome 2026.11.1 produced 54 pictures and zero warnings. The 1×3 stale-data example showed three departures above the warning.
+- No physical device or live Trafiklab requests were used.
 
 Checked on 2026-10-19 against Tessera 0.4.89 / firmware 0.57.0.
 

@@ -14,7 +14,8 @@
     "late": "+{n}",
     "attribution": "Trafiklab.se",
     "scheduled": "TT",
-    "choose_lines": "Choose lines"
+    "choose_lines": "Choose lines",
+    "more": "Tap for more"
   },
   "app": {
     "name": "Public transport (SE)",
@@ -38,6 +39,7 @@
     "direction": "Destination filter",
     "direction_hint": "Exact destination text; leave empty for both directions.",
     "selected_lines": "Lines",
-    "selected_lines_hint": "Choose 1–8 lines; remove with ×. Empty selection shows Choose lines. Only lines departing in the next hour are listed. Reselect after changing stops."
+    "selected_lines_hint": "Choose 1–8 lines; remove with ×. Empty selection shows Choose lines. Only lines departing in the next hour are listed. Reselect after changing stops.",
+    "advanced": "Advanced settings"
   }
 }

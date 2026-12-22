@@ -19,6 +19,15 @@ env:
 
 jobs:
   check:
+    name: Check Tessera ${{ matrix.version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '0.4.113'
+            core: f49542e29498b1ae0653bd06c69b3dc391906e2f
+          - version: '0.4.124'
+            core: f4f30b3d0f4e85e82401521c24e67c83370490bd
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -29,13 +38,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: MaxGramser/homeassistant_espscreen
-          ref: 9f6ab3c68d420f454fb905466696063b1d789049
+          ref: ${{ matrix.core }}
           path: core
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
           repository: MaxGramser/tessera-plugins
-          ref: a625674da86a6f2ba7577626407c26224ca9378c
+          ref: 2f7a54163374aaa8e96e946605e2b3d05d39c774
           path: tools
           persist-credentials: false
       - uses: actions/setup-python@v6
@@ -60,13 +69,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: MaxGramser/homeassistant_espscreen
-          ref: 9f6ab3c68d420f454fb905466696063b1d789049
+          ref: f4f30b3d0f4e85e82401521c24e67c83370490bd
           path: core
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
           repository: MaxGramser/tessera-plugins
-          ref: a625674da86a6f2ba7577626407c26224ca9378c
+          ref: 2f7a54163374aaa8e96e946605e2b3d05d39c774
           path: tools
           persist-credentials: false
       - uses: actions/setup-python@v6

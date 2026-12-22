@@ -2,12 +2,14 @@ time_zone: Europe/Stockholm
 tiles:
 - tile: next
   name: Tunnelbana
+  then: [[0.01, 0.99]]
   options:
     stop: {value: '740021703', label: Blåsut}
     selected_lines: [{value: "18", label: "18"}]
     mode: METRO
 - tile: next
   name: Bussar
+  then: [[0.01, 0.99]]
   options:
     stop: {value: '740065542', label: Dalens sjukhus}
     mode: BUS
@@ -18,6 +20,7 @@ tiles:
   - 2x2
 - tile: next
   name: Tomt
+  then: [[0.01, 0.99]]
   options:
     stop: {value: '740065542', label: Dalens sjukhus}
     selected_lines: [{value: "163", label: "163"}]
@@ -28,6 +31,7 @@ tiles:
   - 1x1
 - tile: next
   name: Fel
+  then: [[0.01, 0.99]]
   options:
     stop: {value: '740065542', label: Dalens sjukhus}
     selected_lines: [{value: "163", label: "163"}]
@@ -43,6 +47,7 @@ tiles:
   sizes: [1x1]
 - tile: next
   name: Gamla tider
+  then: [[0.01, 0.99]]
   options:
     stop: {value: '740065542', label: Dalens sjukhus}
     selected_lines: [{value: "163", label: "163"}]
@@ -53,6 +58,27 @@ tiles:
     - {line: "163", to: Kärrtorp, at: "{epoch+8m}", plan: "{epoch+8m}", rt: 1}
     - {line: "163", to: Bredäng, at: "{epoch+12m}", plan: "{epoch+12m}", rt: 1}
   sizes: [1x1, 2x1]
+- tile: next
+  name: Detaljer
+  options:
+    stop: {value: '740065542', label: Dalens sjukhus}
+    selected_lines: [{value: "163", label: "163"}, {value: "816", label: "816"}]
+  sizes: [1x1]
+  then: [[0.45, 0.50]]
+  data:
+    items:
+    - {line: "163", to: "Bredäng via Älvsjö station och Fruängen", at: "{epoch+3m}", plan: "{epoch+1m}", rt: 1}
+    - {line: "816", to: "Gullmarsplan", at: "{epoch+6m}", plan: "{epoch+4m}", rt: 1}
+    - {line: "163", to: "Kärrtorp", at: "{epoch+9m}", plan: "{epoch+7m}", rt: 1}
+    - {line: "816", to: "Tyresö centrum", at: "{epoch+12m}", plan: "{epoch+10m}", rt: 1}
+    - {line: "163", to: "Bredäng via Älvsjö station och Fruängen", at: "{epoch+15m}", plan: "{epoch+13m}", rt: 1}
+    - {line: "816", to: "Gullmarsplan", at: "{epoch+18m}", plan: "{epoch+16m}", rt: 1}
+    - {line: "163", to: "Kärrtorp", at: "{epoch+21m}", plan: "{epoch+19m}", rt: 1}
+    - {line: "816", to: "Tyresö centrum", at: "{epoch+24m}", plan: "{epoch+22m}", rt: 1}
+    - {line: "163", to: "Bredäng via Älvsjö station och Fruängen", at: "{epoch+27m}", plan: "{epoch+25m}", rt: 1}
+    - {line: "816", to: "Gullmarsplan", at: "{epoch+30m}", plan: "{epoch+28m}", rt: 1}
+    - {line: "163", to: "Kärrtorp", at: "{epoch+33m}", plan: "{epoch+31m}", rt: 1}
+    - {line: "816", to: "Tyresö centrum", at: "{epoch+36m}", plan: "{epoch+34m}", rt: 1}
 answers:
   departures:
     departures:

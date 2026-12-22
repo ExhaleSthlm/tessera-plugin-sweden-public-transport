@@ -6,7 +6,7 @@
 
 Swedish public transport departures on Tessera ESP32 screens, using Trafiklab Timetables.
 Install once and add multiple tiles, each with its own stop, one to eight selected lines, transport mode and optional destination.
-These instructions describe plugin **0.2.2**. Swedish and English translations are included. This beta requires Tessera plugin API 0.12 (Tessera 0.4.89 / firmware 0.57.0 or later compatible versions).
+These instructions describe plugin **0.3.0**. Swedish and English translations are included. This beta requires Tessera plugin API 0.31 (Tessera 0.4.113 / firmware 0.72.0 or later compatible versions).
 
 ## Set up
 
@@ -31,11 +31,15 @@ At least one line is required. Removing all line selections shows **Choose lines
 
 The IDs above are for reference; the search picker stores them for you. Both examples show both directions. Blåsut's stop group also includes buses, so select Metro explicitly.
 
-## Upgrading from 0.1.x or 0.2.0
+## Upgrading to 0.3.0
 
-Update Tessera to 0.4.89 or a later compatible version first, then update this plugin to 0.2.2 in Tessera’s Plugins view. When upgrading from 0.1.x, select the stop again in the new searchable picker. When upgrading from either 0.1.x or 0.2.0, select the lines again in the new **Lines** control; the previous two scalar line fields cannot be converted automatically by the plugin. Save/send the layout and rebuild/install the screen firmware. Existing walking time, mode, destination and delay settings keep their option IDs.
+Update Tessera to 0.4.113 or a later compatible version first, then update this plugin to 0.3.0 in Tessera’s Plugins view. When upgrading from 0.1.x, select the stop again in the new searchable picker. When upgrading from either 0.1.x or 0.2.0, select the lines again in the new **Lines** control; the previous two scalar line fields cannot be converted automatically by the plugin. Save/send the layout and rebuild/install the screen firmware. Existing walking time, mode, destination and delay settings keep their option IDs.
 
 ## Reading the tile
+
+Tap the tile to see the stop, local departure times and time remaining for up to 12 departures. Tap the list to cycle through pages when there are more rows than fit. Close with × or tap outside. The popup follows the same updates and walking time filter without additional API calls.
+
+Long destinations scroll on the first two tile rows and the first detail row where supported. **Advanced settings** groups transport mode, destination, walking time and delay display.
 
 - Destination identifies the direction. The next departure counts down; larger tiles list more departures.
 - `+2` means two minutes late. `TT` means timetable only, without a realtime prediction.
@@ -49,7 +53,7 @@ Update Tessera to 0.4.89 or a later compatible version first, then update this p
 Tessera fetches every 60 seconds for each distinct stop URL and shares its response between tiles of this plugin.
 Two stops continuously active use an estimated 89,280 departure requests in 31 days, before editor lookups and retries. Searched stop choices are cached for ten minutes by Tessera. Line choices use the same departure URL and 60-second cache as the tile; opening them can fetch data when that cache is cold. As checked on 2026-10-18, [Realtime Bronze](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/#api-key-levels) allows 100,000 requests/month and 25/minute, which accommodates these two stops with some margin. More stops or other users of the same key need their own budget. This is an estimate, not an enforced account-wide cap.
 
-The interval is currently a manifest constant. Tessera 0.4.89 has no plugin setting for runtime fetch intervals, polling schedules, or computed editor fields. See [ROADMAP.md](ROADMAP.md) for these requested enhancements.
+The interval is currently a manifest constant. Tessera 0.4.124 has no plugin setting for runtime fetch intervals, polling schedules, or computed editor fields. See [ROADMAP.md](ROADMAP.md) for these requested enhancements.
 Each selected line filters the shared response before the results are merged, sorted and limited. The plugin sends at most the next 12 filtered departures, bounded further by Tessera's message budget; very frequent services or long walking times can exhaust this window before the next refresh.
 The response must fit Tessera's 64 KiB fetch limit. Busy hubs may exceed it; filtering happens after download and cannot reduce the HTTP response size.
 The two example stops returned approximately 17 KB and 9 KB during initial verification, not a guarantee for every time of day.
@@ -76,9 +80,9 @@ Use Python 3.13, a C++ compiler and SDL2 (see the upstream preview setup instruc
 
 ```sh
 git clone https://github.com/MaxGramser/tessera-plugins ../tessera-plugins
-git -C ../tessera-plugins checkout a625674da86a6f2ba7577626407c26224ca9378c
+git -C ../tessera-plugins checkout 2f7a54163374aaa8e96e946605e2b3d05d39c774
 git clone https://github.com/MaxGramser/homeassistant_espscreen ../homeassistant_espscreen
-git -C ../homeassistant_espscreen checkout 9f6ab3c68d420f454fb905466696063b1d789049
+git -C ../homeassistant_espscreen checkout f4f30b3d0f4e85e82401521c24e67c83370490bd
 
 export TESSERA_TREE="$(cd ../homeassistant_espscreen && pwd)"
 export TESSERA_MANIFEST="$TESSERA_TREE/screen_manager/app/plugin_manifest.py"
@@ -91,7 +95,7 @@ python3 ../tessera-plugins/tools/preview.py . --strict --grid 1x3
 "$TESSERA_PYTHON" ../tessera-plugins/tools/store_image.py . --from .preview
 ```
 
-If you already have these checkouts, use separate clean checkouts rather than replacing local work. The preview setup installs the tested ESPHome toolchain and test dependencies in its virtual environment. The core commit is the `screens-v0.4.89` release; the plugin requires API 0.12, while that core provides API 0.14.
+If you already have these checkouts, use separate clean checkouts rather than replacing local work. The preview setup installs the tested ESPHome toolchain and test dependencies in its virtual environment. The simulator uses Tessera 0.4.124 (plugin API 0.32) and ESPHome 2026.11.1. The plugin still requires only API 0.31.
 No API key is needed for the deterministic tests and previews. Never commit credentials or raw authenticated request URLs.
 Physical hardware acceptance is separate from simulator checks; see [VALIDATION.md](VALIDATION.md).
 
@@ -99,8 +103,8 @@ Physical hardware acceptance is separate from simulator checks; see [VALIDATION.
 
 The `Plugin CI` workflow runs on pushes, pull requests and manually from the Actions tab:
 
-- Validates the API 0.12 manifest with Tessera 0.4.89’s API 0.14 validator and runs the deterministic mapper tests.
-- Compiles the plugin C++ into the Guition host simulator and runs strict layout checks, including the 1×3 grid.
+- Validates the manifest and runs the mapper tests on both Tessera 0.4.113 and 0.4.124, each with matching plugin tools.
+- Compiles the plugin C++ into the Tessera 0.4.124 Guition host simulator and runs strict layout checks, including the 1×3 grid.
 - Uploads preview images, logs and the report as the `guition-preview` artifact for seven days, including on a failed preview when files are available.
 
 No Trafiklab API key or Home Assistant credentials are needed; tests use fixtures and make no Trafiklab calls.

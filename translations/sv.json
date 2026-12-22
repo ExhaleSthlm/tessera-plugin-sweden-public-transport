@@ -14,7 +14,8 @@
     "late": "+{n}",
     "attribution": "Trafiklab.se",
     "scheduled": "TT",
-    "choose_lines": "Välj linjer"
+    "choose_lines": "Välj linjer",
+    "more": "Tryck för fler"
   },
   "app": {
     "name": "Public transport (SE)",
@@ -38,6 +39,7 @@
     "api_key": "Trafiklab API-nyckel",
     "api_key_hint": "Nyckel för Trafiklab Realtime APIs. Sparas i Tessera, aldrig på skärmen.",
     "selected_lines": "Linjer",
-    "selected_lines_hint": "Välj 1–8 linjer. Ta bort med ×. Tomt val visar Välj linjer. Endast linjer med avgångar kommande timmen listas. Välj om efter hållplatsbyte."
+    "selected_lines_hint": "Välj 1–8 linjer. Ta bort med ×. Tomt val visar Välj linjer. Endast linjer med avgångar kommande timmen listas. Välj om efter hållplatsbyte.",
+    "advanced": "Avancerade inställningar"
   }
 }

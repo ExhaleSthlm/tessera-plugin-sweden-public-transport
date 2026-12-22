@@ -5,7 +5,7 @@
 [English](README.md) · [Ändringslogg](CHANGELOG.md) · [Testresultat](VALIDATION.md)
 
 Avgångar från Trafiklab Timetables på din ESP32-skärm. Installera pluginen en gång och lägg till flera rutor med egna hållplatser och filter.
-Anvisningarna gäller pluginversion **0.2.2**. Kräver plugin-API 0.12: Tessera 0.4.89 och skärmfirmware 0.57.0 eller senare kompatibel version.
+Anvisningarna gäller pluginversion **0.3.0**. Kräver plugin-API 0.31: Tessera 0.4.113 och skärmfirmware 0.72.0 eller senare kompatibel version.
 
 ## Installation
 
@@ -15,7 +15,7 @@ Anvisningarna gäller pluginversion **0.2.2**. Kräver plugin-API 0.12: Tessera 
 4. Lägg till pluginen på skärmen, bygg och installera firmware. Att enbart lägga till pluginen i listan installerar inte dess kod på skärmen.
 5. Ange API-nyckeln i pluginens hemliga inställning. Den ska inte ligga i Git eller YAML.
 6. Lägg till två **Avgångar**-rutor. Öppna **Hållplats**, skriv minst två tecken och välj en träff direkt i sökningen. Namnet sparas med valet.
-7. Under **Linjer**, lägg till 1–8 linjer från hållplatsen. Ta bort en vald linje med ×. Välj trafikslag enligt tabellen.
+7. Under **Linjer**, lägg till 1–8 linjer från hållplatsen. Ta bort en vald linje med ×. Välj trafikslag under **Avancerade inställningar** enligt tabellen.
 8. Spara och skicka layouten. Bredare rutor visar en lista, även Guition med 1×3-raster.
 
 | Inställning | Blåsut tunnelbana | Dalens sjukhus buss |
@@ -33,11 +33,15 @@ Varje linje visas en gång i väljaren, oavsett riktning. Alternativen bygger p�
 
 Tomt destinationsfilter visar båda riktningarna. Destinationen visas på varje rad. Blåsuts hållplatsområde innehåller även bussar, så välj Tunnelbana där.
 
-## Uppgradering från 0.1.x eller 0.2.0
+## Uppgradering till 0.3.0
 
-Uppdatera först Tessera till 0.4.89 eller en senare kompatibel version och uppdatera sedan denna plugin till 0.2.2 i Tesseras pluginvy. Från 0.1.x behöver du välja hållplats igen i den nya sökväljaren. Från både 0.1.x och 0.2.0 behöver du välja linjer igen under **Linjer**; pluginen kan inte automatiskt konvertera de gamla två linjefälten. Spara/skicka layouten och bygg om/installera skärmens firmware. Gångtid, trafikslag, destinationsfilter och förseningsinställning behåller sina fält-ID:n.
+Uppdatera först Tessera till 0.4.113 eller en senare kompatibel version och uppdatera sedan denna plugin till 0.3.0 i Tesseras pluginvy. Från 0.1.x behöver du välja hållplats igen i den nya sökväljaren. Från både 0.1.x och 0.2.0 behöver du välja linjer igen under **Linjer**; pluginen kan inte automatiskt konvertera de gamla två linjefälten. Spara/skicka layouten och bygg om/installera skärmens firmware. Gångtid, trafikslag, destinationsfilter och förseningsinställning behåller sina fält-ID:n.
 
 ## På skärmen
+
+Tryck på rutan för att se hållplats, klockslag och återstående tid för upp till 12 avgångar. Om alla inte ryms kan du trycka i listan för att bläddra mellan sidorna. Stäng med × eller tryck utanför. Detaljvyn följer rutans uppdateringar och gångtidsfilter utan extra API-anrop.
+
+Långa destinationer rullar på rutans två första rader och detaljvyns första rad på skärmar med stöd för det. Under **Avancerade inställningar** finns trafikslag, destinationsfilter, gångtid och visning av förseningar.
 
 - `+2` betyder två minuters försening.
 - `TT` betyder tidtabellstid utan realtidsprognos.
@@ -66,8 +70,8 @@ Kravet innebär inte att en hel rad måste reserveras för texten. Texten använ
 
 Arbetsflödet **Plugin CI** körs vid push och pull request och kan startas manuellt under **Actions**:
 
-- Validerar pluginens API 0.12-manifest med validatorn i Tessera 0.4.89 (API 0.14) och kör testerna med exempeldata.
-- Kompilerar C++-koden för Guition-simulatorn och kontrollerar layouten, inklusive rastret 1×3.
+- Validerar manifestet och kör testerna med exempeldata på både Tessera 0.4.113 och 0.4.124 med matchande pluginverktyg.
+- Kompilerar C++-koden för Guition-simulatorn med Tessera 0.4.124 och ESPHome 2026.11.1 och kontrollerar layouten, inklusive rastret 1×3.
 - Sparar bilder, loggar och rapport i **guition-preview**, som kan laddas ned från körningen i sju dagar.
 
 Ingen API-nyckel behövs och inga Trafiklab-anrop görs. Arbetsflödet publicerar eller installerar ingenting. Simulatorbygget ersätter inte ett riktigt ESP32-bygge i Tessera eller test på din skärm. Kontrollera resultatet för aktuell commit under [GitHub Actions](https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport/actions); lokala tester bekräftar inte att en GitHub-körning lyckats.
